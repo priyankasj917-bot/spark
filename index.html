@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aura - Privacy First Dating</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Material Symbols for icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Main Header -->
+    <header class="app-header">
+      <h1 class="logo">Aura</h1>
+      <button id="btn-filter" class="icon-btn">
+        <span class="material-symbols-rounded">tune</span>
+      </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      
+      <!-- SWIPE VIEW -->
+      <section id="view-swipe" class="view active">
+        <div class="swipe-container" id="card-stack">
+          <!-- Cards will be injected via JS -->
+        </div>
+        <div class="swipe-controls">
+          <button id="btn-reject" class="action-btn nope">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+          <button id="btn-accept" class="action-btn like">
+            <span class="material-symbols-rounded">favorite</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CHAT VIEW -->
+      <section id="view-chat" class="view">
+        <div class="matches-header">
+          <h2>New Matches</h2>
+          <div class="matches-scroll" id="new-matches-list">
+            <!-- New matches (avatars) injected via JS -->
+          </div>
+        </div>
+        <div class="chat-list-container">
+          <h2>Messages</h2>
+          <div id="chat-list">
+            <!-- Chat threads injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="view-profile" class="view">
+        <div class="profile-header">
+          <div class="profile-avatar-wrapper">
+            <img src="https://api.dicebear.com/7.x/notionists/svg?seed=MyAvatar" alt="My Avatar" class="profile-avatar">
+          </div>
+          <div class="profile-stats">
+            <div class="stat"><strong>--</strong><span>Matches</span></div>
+            <div class="stat"><strong>85%</strong><span>Aura Score</span></div>
+            <div class="stat"><strong>12</strong><span>Saved</span></div>
+          </div>
+        </div>
+        <div class="profile-bio">
+          <h2 class="profile-name">Mystic Voyager</h2>
+          <p class="profile-desc">Exploring the digital cosmos. Looking for genuine connections based on shared frequencies. 🌌✨</p>
+          <div class="profile-tags">
+            <span class="tag">Career Focus</span>
+            <span class="tag">Tech</span>
+            <span class="tag">Introvert</span>
+          </div>
+        </div>
+        <div class="profile-highlights">
+          <!-- Instagram style highlights -->
+          <div class="highlight"><div class="circle" style="background: linear-gradient(45deg, #ff9a9e, #fecbef)"></div><span>Hobbies</span></div>
+          <div class="highlight"><div class="circle" style="background: linear-gradient(45deg, #a18cd1, #fbc2eb)"></div><span>Goals</span></div>
+          <div class="highlight"><div class="circle" style="background: linear-gradient(45deg, #84fab0, #8fd3f4)"></div><span>Vibe</span></div>
+          <div class="highlight new-highlight"><div class="circle"><span class="material-symbols-rounded">add</span></div><span>New</span></div>
+        </div>
+        <div class="profile-tabs">
+          <div class="tab active"><span class="material-symbols-rounded">grid_on</span></div>
+          <div class="tab"><span class="material-symbols-rounded">person_pin</span></div>
+        </div>
+        <div class="profile-grid">
+          <!-- Abstract pseudo-posts -->
+          <div class="grid-item"><img src="https://api.dicebear.com/7.x/shapes/svg?seed=1" alt="Post"></div>
+          <div class="grid-item"><img src="https://api.dicebear.com/7.x/shapes/svg?seed=8" alt="Post"></div>
+          <div class="grid-item"><img src="https://api.dicebear.com/7.x/shapes/svg?seed=3" alt="Post"></div>
+          <div class="grid-item"><img src="https://api.dicebear.com/7.x/shapes/svg?seed=4" alt="Post"></div>
+          <div class="grid-item"><img src="https://api.dicebear.com/7.x/shapes/svg?seed=5" alt="Post"></div>
+          <div class="grid-item"><img src="https://api.dicebear.com/7.x/shapes/svg?seed=6" alt="Post"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="app-nav">
+      <button class="nav-btn active" data-target="view-swipe">
+        <span class="material-symbols-rounded">style</span>
+      </button>
+      <button class="nav-btn" data-target="view-chat">
+        <span class="material-symbols-rounded">chat_bubble</span>
+        <span class="badge hidden" id="chat-badge"></span>
+      </button>
+      <button class="nav-btn" data-target="view-profile">
+        <span class="material-symbols-rounded">person</span>
+      </button>
+    </nav>
+
+    <!-- Filter Modal -->
+    <div id="filter-modal" class="modal">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h2>Match Preferences</h2>
+          <button id="close-filter" class="icon-btn"><span class="material-symbols-rounded">close</span></button>
+        </div>
+        <div class="modal-body">
+          <div class="filter-group">
+            <label>Looking For</label>
+            <div class="chips">
+              <div class="chip active">Love</div>
+              <div class="chip">Friendship</div>
+              <div class="chip">Networking</div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Priority</label>
+            <div class="chips">
+              <div class="chip active">Personality</div>
+              <div class="chip">Interests</div>
+              <div class="chip">Career Goals</div>
+            </div>
+          </div>
+        </div>
+        <button class="primary-btn w-full mt-4" id="apply-filters">Apply Filters</button>
+      </div>
+    </div>
+    
+    <!-- Match Overlay -->
+    <div id="match-overlay" class="modal overlay-dark hidden">
+      <div class="match-content">
+        <h1 class="gradient-text">It's a Match!</h1>
+        <p>Aura alignment detected based on your priorities.</p>
+        <div class="match-avatars">
+          <img src="https://api.dicebear.com/7.x/notionists/svg?seed=MyAvatar" alt="You" class="match-avatar">
+          <span class="material-symbols-rounded match-icon">favorite</span>
+          <img src="" alt="Them" class="match-avatar" id="matched-user-img">
+        </div>
+        <button class="primary-btn mt-4 w-full" id="btn-start-chat">Send a Message</button>
+        <button class="secondary-btn mt-2 w-full" id="btn-keep-swiping">Keep Swiping</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
